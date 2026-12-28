@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://karugrupp.ee/</loc></url>
+<url><loc>https://karugrupp.ee/paring.html</loc></url>
+<url><loc>https://karugrupp.ee/privaatsus.html</loc></url>
 <url><loc>https://karugrupp.ee/betoneerija.html</loc></url>
 <url><loc>https://karugrupp.ee/keevitaja.html</loc></url>
 <url><loc>https://karugrupp.ee/elektrik.html</loc></url>
@@ -9,7 +11,27 @@
 <url><loc>https://karugrupp.ee/lammutaja.html</loc></url>
 <url><loc>https://karugrupp.ee/abitooline.html</loc></url>
 <url><loc>https://karugrupp.ee/tootmistooline.html</loc></url>
-<url><loc>https://karugrupp.ee/paring.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/</loc></url>
+<url><loc>https://karugrupp.ee/ru/paring.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/privaatsus.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/betoneerija.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/keevitaja.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/elektrik.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/santehnik.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/uldehitaja.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/lammutaja.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/abitooline.html</loc></url>
+<url><loc>https://karugrupp.ee/ru/tootmistooline.html</loc></url>
+<url><loc>https://karugrupp.ee/en/</loc></url>
+<url><loc>https://karugrupp.ee/en/paring.html</loc></url>
+<url><loc>https://karugrupp.ee/en/privaatsus.html</loc></url>
+<url><loc>https://karugrupp.ee/en/betoneerija.html</loc></url>
+<url><loc>https://karugrupp.ee/en/keevitaja.html</loc></url>
+<url><loc>https://karugrupp.ee/en/elektrik.html</loc></url>
+<url><loc>https://karugrupp.ee/en/santehnik.html</loc></url>
+<url><loc>https://karugrupp.ee/en/uldehitaja.html</loc></url>
+<url><loc>https://karugrupp.ee/en/lammutaja.html</loc></url>
+<url><loc>https://karugrupp.ee/en/abitooline.html</loc></url>
+<url><loc>https://karugrupp.ee/en/tootmistooline.html</loc></url>
 <url><loc>https://karugrupp.ee/tooankeet.html</loc></url>
-<url><loc>https://karugrupp.ee/privaatsus.html</loc></url>
 </urlset>
