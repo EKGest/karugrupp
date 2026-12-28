@@ -26,7 +26,7 @@ p{margin:0;max-width:62ch}
 .tel{font-variant-numeric:tabular-nums}
 .hero{position:relative;padding-block:44px 52px}
 .hero>*{position:relative}
-.hero .suur{position:absolute;height:auto;opacity:.13;width:330px;right:-120px;bottom:-40px}
+.hero .suur{position:absolute;height:auto;filter:brightness(0) invert(1);opacity:.07;width:380px;right:-170px;bottom:-90px}
 h1{font-size:clamp(40px,8.2vw,80px);line-height:1;font-weight:850;letter-spacing:-.035em;max-width:11.5ch}
 .hero p{margin-top:22px;font-size:19px;max-width:44ch;color:#d9e4ea}
 .nupud{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -94,8 +94,8 @@ details p{padding-bottom:20px}
 .heli{display:none}
 .riba nav{display:flex}
 .hero{padding-block:84px 104px}
-.hero .suur{width:min(38vw,400px);right:10px;bottom:-60px}
-.hero.madal .suur{width:min(30vw,300px)}
+.hero .suur{width:min(50vw,600px);right:-60px;bottom:-150px}
+.hero.madal .suur{width:min(44vw,480px)}
 .lubadus dl{grid-template-columns:repeat(3,1fr);gap:32px;padding-block:14px}
 .lubadus div div+div{border-top:0}
 main section{padding-block:88px}
@@ -107,4 +107,3 @@ main section{padding-block:88px}
 .ametid{grid-template-columns:1fr 1fr;column-gap:40px}
 .sammud{grid-template-columns:1fr 1fr;gap:36px 40px}
 }
-@media (min-width:1000px){.hero .suur{opacity:1;bottom:auto;top:50%;transform:translateY(-50%)}}
