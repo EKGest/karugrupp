@@ -12,7 +12,10 @@
 <link rel="alternate" hreflang="en" href="https://karugrupp.ee/en/paring.html">
 <link rel="alternate" hreflang="x-default" href="https://karugrupp.ee/paring.html">
 <link rel="canonical" href="https://karugrupp.ee/paring.html">
+<meta property="og:url" content="https://karugrupp.ee/paring.html">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Küsi pakkumist | RGK Karu Grupp">
+<meta property="og:description" content="Kirjutage, keda, kuhu ja millal vajate. Vastame tööpäeviti tavaliselt kuue tunni jooksul.">
 <meta property="og:image" content="https://karugrupp.ee/jaga.png">
 <style>
 @font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(archivo.woff2) format("woff2")}
@@ -81,6 +84,7 @@ footer a{color:inherit}
 <p>Täitmine võtab paar minutit. Vastame tööpäeviti tavaliselt kuue tunni jooksul.</p>
 </div></header>
 <main class="in">
+<noscript><p class="err">Vorm vajab JavaScripti. Helistage +372 5474 0446 või kirjutage rgkkarugrupp@gmail.com.</p></noscript>
 <form id="vorm" novalidate>
 <section>
 <h2>Keda, kuhu ja millal</h2>
@@ -142,6 +146,7 @@ const ALGUSED=['Niipea kui võimalik','2 nädala jooksul','Kuu aja jooksul','Kin
 const VALJAD=['muu','koht','kp','q1','q2','q3','summa','q5','nimi','firma','regkood','tel','epost'];
 const $=i=>document.getElementById(i),t=i=>$(i).value.trim();
 let arv={},algus='';
+const tana=()=>new Date().toLocaleDateString('sv');$('kp').min=tana();
 const algusAeg=Date.now();let saadetis={};
 const nupud=(k,nimi,liik,l)=>$(k).innerHTML=l.map((x,i)=>`<label><input type="${liik}" name="${nimi}" id="${nimi}${i}" value="${x}"><span>${tr(x)}</span></label>`).join('');
 nupud('ametid','amet','checkbox',AMETID);nupud('algused','algus','radio',ALGUSED);
@@ -182,7 +187,7 @@ function kontrolli(){
   viga('e-amet','amet0',!Object.keys(arv).length?'Valige vähemalt üks amet.':'Muu amet' in arv&&!t('muu')?'Kirjutage, millist töölist vajate.':'');
   if($('e-amet').textContent&&'Muu amet' in arv)vead[vead.length-1]='muu';
   viga('e-koht','koht',t('koht')?'':'Kirjutage linn või aadress.');
-  viga('e-algus',algus?'kp':'algus0',!algus?'Valige, millal töö algab.':algus==='Kindel kuupäev'&&!$('kp').value?'Valige kuupäev.':'');
+  viga('e-algus',algus?'kp':'algus0',!algus?'Valige, millal töö algab.':algus==='Kindel kuupäev'?!$('kp').value?'Valige kuupäev.':$('kp').value<tana()?'Valige tänane või hilisem kuupäev.':'':'');
   viga('e-nimi','nimi',t('nimi')?'':'Kirjutage oma nimi.');
   viga('e-firma','firma',t('firma').length>1?'':'Kirjutage ettevõtte nimi.');
   const tel=t('tel').replace(/\D/g,'').length>=7,m=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t('epost'));
