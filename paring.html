@@ -122,7 +122,7 @@ footer a{color:inherit}
 <script>
 {
 const TEL='37254740446',EPOST='rgkkarugrupp@gmail.com',VOTI='rgk-paring';
-// Tühi: klient saadab valmis teksti ise WhatsAppi või e-kirjaga.
+// RGK äpi skripti aadress. Tühi: klient saadab valmis teksti ise WhatsAppi või e-kirjaga.
 const SERVER='';
 const AMETID=['Betoneerija','Armeerija','Keevitaja','Elektrik','Santehnik','Üldehitaja','Puusepp','Fassaaditööline','Viimistleja','Lammutaja','Abitööline','Tootmistööline','Muu amet'];
 const ALGUSED=['Niipea kui võimalik','2 nädala jooksul','Kuu aja jooksul','Kindel kuupäev','Alles plaanime'];
@@ -130,7 +130,7 @@ const EELARVED=['Tunnihind on paigas','Kogusumma on paigas','Ootan teie pakkumis
 const VALJAD=['muu','koht','kp','q1','q2','q3','summa','q5','nimi','firma','tel','epost'];
 const $=i=>document.getElementById(i),t=i=>$(i).value.trim();
 let arv={},algus='',eelarve='';
-const algusAeg=Date.now();
+const algusAeg=Date.now();let saadetis={};
 const nupud=(k,nimi,liik,l)=>$(k).innerHTML=l.map((x,i)=>`<label><input type="${liik}" name="${nimi}" id="${nimi}${i}" value="${x}"><span>${x}</span></label>`).join('');
 nupud('ametid','amet','checkbox',AMETID);nupud('algused','algus','radio',ALGUSED);nupud('eelarved','eelarve','radio',EELARVED);
 const nimetus=a=>a==='Muu amet'?(t('muu')||a):a;
@@ -192,8 +192,8 @@ function koosta(){
 }
 function naita(saadetud){
   const s=koosta();$('tekst').textContent=s;
-  $('v-pealkiri').textContent=saadetud?'Päring on saadetud':'Päring on valmis, saatke see ära';
-  $('v-juhis').textContent=saadetud?'Vastame tööpäeviti tavaliselt kuue tunni jooksul. Kiire asja puhul helistage +372 5474 0446.':'Valige, kuidas saata. Tekst on juba kirjas, vajutage avanenud aknas ainult saatmise nuppu.';
+  $('v-pealkiri').textContent=saadetud?'Päring on saadetud':SERVER?'Päring ei läinud läbi':'Päring on valmis, saatke see ära';
+  $('v-juhis').textContent=saadetud?'Vastame tööpäeviti tavaliselt kuue tunni jooksul. Kiire asja puhul helistage +372 5474 0446.'+'':(SERVER?'Teie vastused on alles. Saatke päring WhatsAppis või e-kirjaga või helistage +372 5474 0446. ':'Valige, kuidas saata. ')+'Tekst on juba kirjas, vajutage avanenud aknas ainult saatmise nuppu.';
   $('wa').href=`https://wa.me/${TEL}?text=${encodeURIComponent(s)}`;
   const teema='Päring: '+AMETID.filter(a=>a in arv).map(nimetus).join(', ')+', '+t('koht');
   $('kiri').href=`mailto:${EPOST}?subject=${encodeURIComponent(teema)}&body=${encodeURIComponent(s.replace(/\n/g,'\r\n'))}`;
@@ -205,9 +205,10 @@ $('vorm').addEventListener('submit',async e=>{
   e.preventDefault();if(!kontrolli())return;
   if(!SERVER)return naita(false);
   const n=$('edasi');n.disabled=true;n.textContent='Saadan…';let ok=false;
-  try{const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),
-    body:JSON.stringify({tekst:koosta(),nimi:t('nimi'),epost:t('epost'),koht:t('koht'),veebisait:$('veebisait').value,aeg:Date.now()-algusAeg})});
-    ok=r.ok&&(await r.json()).ok===true}catch{}
+  const tekst=koosta();if(tekst!==saadetis.tekst)saadetis={tekst,kord:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  try{const r=await fetch(SERVER,{method:'POST',credentials:'omit',signal:AbortSignal.timeout(30000),
+    body:JSON.stringify({a:'paring',kord:saadetis.kord,nimi:t('nimi'),tel:t('tel'),epost:t('epost'),kokkuvote:AMETID.filter(a=>a in arv).map(a=>nimetus(a)+' '+arv[a]).join(', ')+'; '+t('koht')+'; '+algus,tekst,lisa:$('veebisait').value,kestus:Date.now()-algusAeg})});
+    ok=(await r.json()).ok===true}catch{}
   n.disabled=false;n.textContent='Saada päring';
   naita(ok);if(ok)try{localStorage.removeItem(VOTI)}catch{}
 });
