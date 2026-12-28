@@ -99,15 +99,15 @@ footer a{color:inherit}
 <div class="f"><label class="lab" for="q1">1. What's the current situation on site?</label><textarea id="q1" maxlength="500" placeholder="For example: frame is up, concrete work is running late"></textarea></div>
 <div class="f"><label class="lab" for="q2">2. What will the workers be doing, and for how long?</label><textarea id="q2" maxlength="500" placeholder="For example: formwork and pouring, about two months, Mon–Fri 8–17"></textarea></div>
 <div class="f"><label class="lab" for="q3">3. What has held the work up so far?</label><textarea id="q3" maxlength="500" placeholder="For example: the previous agency didn't send workers on time"></textarea></div>
-<fieldset class="f"><legend>4. Do you have a budget?</legend><div class="chips" id="eelarved"></div>
-<div class="lisa" id="summa-kast" hidden><label class="lab" for="summa">How much? <span class="opt">(you can leave this blank)</span></label><input type="text" id="summa" maxlength="80" placeholder="Hourly rate or total"></div></fieldset>
+<div class="f"><label class="lab" for="summa">4. Rough budget <span class="opt">(you can leave this blank)</span></label><input type="text" id="summa" maxlength="80" placeholder="For example: up to €15,000 for the whole job"><p class="vaike" style="margin-top:8px">You'll get the final price in our quote.</p></div>
 <div class="f" style="margin:0"><label class="lab" for="q5">5. What else should we know?</label><textarea id="q5" maxlength="500" placeholder="For example: accommodation available, Russian is spoken on site"></textarea></div>
 </section>
 <section>
 <h2>Who should we reply to?</h2>
-<p class="hint">A phone number or an email address is enough.</p>
+<p class="hint">We need the company name to prepare a quote. A phone number or an email address is enough for our reply.</p>
 <div class="f"><label class="lab" for="nimi">Name</label><input type="text" id="nimi" maxlength="80" autocomplete="name"><p class="err" id="e-nimi" role="alert"></p></div>
-<div class="f"><label class="lab" for="firma">Company <span class="opt">(optional)</span></label><input type="text" id="firma" maxlength="100" autocomplete="organization"></div>
+<div class="f"><label class="lab" for="firma">Company</label><input type="text" id="firma" maxlength="100" autocomplete="organization"><p class="err" id="e-firma" role="alert"></p></div>
+<div class="f"><label class="lab" for="regkood">Registry code <span class="opt">(optional)</span></label><input type="text" id="regkood" maxlength="20" autocomplete="off"></div>
 <div class="f"><label class="lab" for="tel">Phone</label><input type="tel" id="tel" maxlength="30" autocomplete="tel"></div>
 <div class="f" style="margin:0"><label class="lab" for="epost">Email</label><input type="email" id="epost" maxlength="120" autocomplete="email"><p class="err" id="e-side" role="alert"></p></div>
 <div class="meepott" aria-hidden="true"><label>Website<input type="text" id="veebisait" tabindex="-1" autocomplete="off"></label></div>
@@ -120,7 +120,8 @@ footer a{color:inherit}
 <p class="hint" id="v-juhis"></p>
 <pre class="tekst" id="tekst"></pre>
 <div id="saatmine">
-<a class="btn pea" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+<button class="btn pea" type="button" id="uuesti">Try again</button>
+<a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
 <a class="btn" id="kiri">Send by email</a>
 <button class="btn" type="button" id="kopeeri">Copy text</button>
 <p class="vaike" id="k-teade" role="status">If the button doesn't open, copy the text and send it to rgkkarugrupp@gmail.com or +372 5474 0446.</p>
@@ -132,27 +133,24 @@ footer a{color:inherit}
 <footer class="in">RGK Karu Grupp OÜ, registry code 17359254<br>Pune tee 4/1-4, Pirita, 12015 Tallinn<br><a href="mailto:rgkkarugrupp@gmail.com">rgkkarugrupp@gmail.com</a></footer>
 <script>
 {
-const KEEL='en',L={"2 nädala jooksul": "Within 2 weeks", "Abitööline": "General labourer", "Algus": "Start", "Alles plaanime": "Still planning", "Armeerija": "Steel fixer", "Betoneerija": "Concrete worker", "E-post": "Email", "Eelarve": "Budget", "Elektrik": "Electrician", "Ettevõte": "Company", "Fassaaditööline": "Facade worker", "Keda": "Who", "Keevitaja": "Welder", "Kindel kuupäev": "On a set date", "Kirjutage linn või aadress.": "Enter a town or address.", "Kirjutage oma nimi.": "Enter your name.", "Kirjutage, millist töölist vajate.": "Tell us what kind of worker you need.", "Kogusumma on paigas": "Total budget is set", "Kontrollige e-posti aadressi.": "Check the email address.", "Kontrollige telefoninumbrit.": "Check the phone number.", "Kuhu": "Where", "Kuu aja jooksul": "Within a month", "Lammutaja": "Demolition worker", "Lisage telefon või e-post.": "Add a phone number or email.", "Lisainfo": "Other details", "Mis on takistanud": "What held it up", "Muu amet": "Other trade", "Niipea kui võimalik": "As soon as possible", "Nimi": "Name", "Ootan teie pakkumist": "Waiting for your quote", "Praegune seis": "Current situation", "Puusepp": "Carpenter", "Päring RGK Karu Grupile": "Request to RGK Karu Grupp", "Päring ei läinud läbi": "Your request didn't go through", "Päring on saadetud": "Your request has been sent", "Päring on valmis, saatke see ära": "Your request is ready to send", "Rohkem": "More", "Saada päring": "Send request", "Saadan…": "Sending…", "Saatke see aadressile rgkkarugrupp@gmail.com või numbrile +372 5474 0446.": "Send it to rgkkarugrupp@gmail.com or +372 5474 0446.", "Santehnik": "Plumber", "Teie vastused on alles. Saatke päring WhatsAppis või e-kirjaga või helistage +372 5474 0446.": "Your answers are still here. Send the request on WhatsApp or by email, or call +372 5474 0446.", "Tekst on juba kirjas, vajutage avanenud aknas ainult saatmise nuppu.": "The text is already filled in, so just press send in the window that opens.", "Tekst on kopeeritud.": "The text has been copied.", "Tekst on märgitud, kopeerige see käsitsi.": "The text is selected, so copy it by hand.", "Telefon": "Phone", "Tootmistööline": "Production worker", "Tunnihind on paigas": "Hourly rate is set", "Töö ja kestus": "Work and duration", "Valige kuupäev.": "Choose a date.", "Valige vähemalt üks amet.": "Choose at least one trade.", "Valige, kuidas saata.": "Choose how to send it.", "Valige, millal töö algab.": "Choose when the work starts.", "Vastame tööpäeviti tavaliselt kuue tunni jooksul. Kiire asja puhul helistage +372 5474 0446.": "On working days we usually reply within six hours. If it's urgent, call +372 5474 0446.", "Viimistleja": "Finisher", "Vähem": "Fewer", "Üldehitaja": "General builder"};const tr=x=>L[x]||x;
+const KEEL='en',L={"2 nädala jooksul": "Within 2 weeks", "Abitööline": "General labourer", "Algus": "Start", "Alles plaanime": "Still planning", "Armeerija": "Steel fixer", "Betoneerija": "Concrete worker", "E-post": "Email", "Elektrik": "Electrician", "Ettevõte": "Company", "Fassaaditööline": "Facade worker", "Keda": "Who", "Keevitaja": "Welder", "Kindel kuupäev": "On a set date", "Kirjutage ettevõtte nimi.": "Enter the company name.", "Kirjutage linn või aadress.": "Enter a town or address.", "Kirjutage oma nimi.": "Enter your name.", "Kirjutage, millist töölist vajate.": "Tell us what kind of worker you need.", "Kontrollige e-posti aadressi.": "Check the email address.", "Kontrollige telefoninumbrit.": "Check the phone number.", "Kuhu": "Where", "Kuu aja jooksul": "Within a month", "Lammutaja": "Demolition worker", "Lisage telefon või e-post.": "Add a phone number or email.", "Lisainfo": "Other details", "Mis on takistanud": "What held it up", "Muu amet": "Other trade", "Niipea kui võimalik": "As soon as possible", "Nimi": "Name", "Praegune seis": "Current situation", "Puusepp": "Carpenter", "Päring RGK Karu Grupile": "Request to RGK Karu Grupp", "Päring ei läinud läbi": "Your request didn't go through", "Päring on saadetud": "Your request has been sent", "Päring on valmis, saatke see ära": "Your request is ready to send", "Registrikood": "Registry code", "Rohkem": "More", "Saada päring": "Send request", "Saadan…": "Sending…", "Saatke see aadressile rgkkarugrupp@gmail.com või numbrile +372 5474 0446.": "Send it to rgkkarugrupp@gmail.com or +372 5474 0446.", "Santehnik": "Plumber", "Soovituslik eelarve": "Rough budget", "Teie vastused on alles. Saatke päring WhatsAppis või e-kirjaga või helistage +372 5474 0446.": "Your answers are still here. Send the request on WhatsApp or by email, or call +372 5474 0446.", "Tekst on juba kirjas, vajutage avanenud aknas ainult saatmise nuppu.": "The text is already filled in, so just press send in the window that opens.", "Tekst on kopeeritud.": "The text has been copied.", "Tekst on märgitud, kopeerige see käsitsi.": "The text is selected, so copy it by hand.", "Telefon": "Phone", "Tootmistööline": "Production worker", "Töö ja kestus": "Work and duration", "Valige kuupäev.": "Choose a date.", "Valige vähemalt üks amet.": "Choose at least one trade.", "Valige, kuidas saata.": "Choose how to send it.", "Valige, millal töö algab.": "Choose when the work starts.", "Vastame tööpäeviti tavaliselt kuue tunni jooksul. Kiire asja puhul helistage +372 5474 0446.": "On working days we usually reply within six hours. If it's urgent, call +372 5474 0446.", "Viimistleja": "Finisher", "Vähem": "Fewer", "Üldehitaja": "General builder"};const tr=x=>L[x]||x;
 const TEL='37254740446',EPOST='rgkkarugrupp@gmail.com',VOTI='rgk-paring';
 // RGK äpi skripti aadress. Tühi: klient saadab valmis teksti ise WhatsAppi või e-kirjaga.
 const SERVER='https://script.google.com/macros/s/AKfycbwJcstjLtdrXFu0VRrggF32_-ftYKVY0sLBWXsfrDHQJF2lyZYGYp8ADDJFHyPtZRkcOQ/exec';
 const AMETID=['Betoneerija','Armeerija','Keevitaja','Elektrik','Santehnik','Üldehitaja','Puusepp','Fassaaditööline','Viimistleja','Lammutaja','Abitööline','Tootmistööline','Muu amet'];
 const ALGUSED=['Niipea kui võimalik','2 nädala jooksul','Kuu aja jooksul','Kindel kuupäev','Alles plaanime'];
-const EELARVED=['Tunnihind on paigas','Kogusumma on paigas','Ootan teie pakkumist'];
-const VALJAD=['muu','koht','kp','q1','q2','q3','summa','q5','nimi','firma','tel','epost'];
+const VALJAD=['muu','koht','kp','q1','q2','q3','summa','q5','nimi','firma','regkood','tel','epost'];
 const $=i=>document.getElementById(i),t=i=>$(i).value.trim();
-let arv={},algus='',eelarve='';
+let arv={},algus='';
 const algusAeg=Date.now();let saadetis={};
 const nupud=(k,nimi,liik,l)=>$(k).innerHTML=l.map((x,i)=>`<label><input type="${liik}" name="${nimi}" id="${nimi}${i}" value="${x}"><span>${tr(x)}</span></label>`).join('');
-nupud('ametid','amet','checkbox',AMETID);nupud('algused','algus','radio',ALGUSED);nupud('eelarved','eelarve','radio',EELARVED);
+nupud('ametid','amet','checkbox',AMETID);nupud('algused','algus','radio',ALGUSED);
 const nimetus=a=>a==='Muu amet'?(t('muu')||a):a;
 function joonista(){
   AMETID.forEach((a,i)=>$('amet'+i).checked=a in arv);
   ALGUSED.forEach((a,i)=>$('algus'+i).checked=a===algus);
-  EELARVED.forEach((a,i)=>$('eelarve'+i).checked=a===eelarve);
   $('muu-kast').hidden=!('Muu amet' in arv);
   $('kp-kast').hidden=algus!=='Kindel kuupäev';
-  $('summa-kast').hidden=!eelarve||eelarve===EELARVED[2];
   const k=$('arvud');k.textContent='';
   for(const a of AMETID.filter(a=>a in arv)){
     const r=document.createElement('div');r.className='rida';
@@ -164,10 +162,10 @@ function joonista(){
     s.append(teha('−',-1,'Vähem'),n,teha('+',1,'Rohkem'));r.append(b,s);k.append(r);
   }
 }
-function salvesta(){try{localStorage.setItem(VOTI,JSON.stringify({arv,algus,eelarve,v:Object.fromEntries(VALJAD.map(i=>[i,$(i).value]))}))}catch{}}
+function salvesta(){try{localStorage.setItem(VOTI,JSON.stringify({arv,algus,v:Object.fromEntries(VALJAD.map(i=>[i,$(i).value]))}))}catch{}}
 try{const d=JSON.parse(localStorage.getItem(VOTI));if(d){
   for(const a of AMETID)if(d.arv?.[a]>0)arv[a]=Math.min(99,d.arv[a]|0);
-  if(ALGUSED.includes(d.algus))algus=d.algus;if(EELARVED.includes(d.eelarve))eelarve=d.eelarve;
+  if(ALGUSED.includes(d.algus))algus=d.algus;
   for(const i of VALJAD)if(typeof d.v?.[i]==='string')$(i).value=d.v[i]}}catch{}
 // Avalehe link paring.html#keevitaja märgib ameti ette ära.
 {const l=a=>a.toLowerCase().replace(/[üöäõ ]/g,c=>({ü:'u',ö:'o',ä:'a',õ:'o',' ':'-'}[c]));const a=AMETID.find(a=>'#'+l(a)===location.hash);if(a&&!(a in arv))arv[a]=1}
@@ -175,10 +173,9 @@ joonista();
 $('vorm').addEventListener('change',e=>{
   if(e.target.name==='amet'){if(e.target.checked)arv[e.target.value]=1;else delete arv[e.target.value];$('e-amet').textContent='';joonista()}
   if(e.target.name==='algus'){algus=e.target.value;$('e-algus').textContent='';joonista()}
-  if(e.target.name==='eelarve'){eelarve=e.target.value;joonista()}
   salvesta()});
 $('vorm').addEventListener('input',e=>{
-  const v={muu:'e-amet',koht:'e-koht',kp:'e-algus',nimi:'e-nimi',tel:'e-side',epost:'e-side'}[e.target.id];if(v)$(v).textContent='';
+  const v={muu:'e-amet',koht:'e-koht',kp:'e-algus',nimi:'e-nimi',firma:'e-firma',tel:'e-side',epost:'e-side'}[e.target.id];if(v)$(v).textContent='';
   if(e.target.id==='muu')joonista();salvesta()});
 function kontrolli(){
   const vead=[],viga=(e,f,s)=>{$(e).textContent=tr(s);if(s)vead.push(f)};
@@ -187,6 +184,7 @@ function kontrolli(){
   viga('e-koht','koht',t('koht')?'':'Kirjutage linn või aadress.');
   viga('e-algus',algus?'kp':'algus0',!algus?'Valige, millal töö algab.':algus==='Kindel kuupäev'&&!$('kp').value?'Valige kuupäev.':'');
   viga('e-nimi','nimi',t('nimi')?'':'Kirjutage oma nimi.');
+  viga('e-firma','firma',t('firma').length>1?'':'Kirjutage ettevõtte nimi.');
   const tel=t('tel').replace(/\D/g,'').length>=7,m=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t('epost'));
   viga('e-side',t('tel')&&!tel?'tel':t('epost')&&!m?'epost':'tel',
     t('tel')&&!tel?'Kontrollige telefoninumbrit.':t('epost')&&!m?'Kontrollige e-posti aadressi.':!tel&&!m?'Lisage telefon või e-post.':'');
@@ -196,12 +194,11 @@ function kontrolli(){
 function koosta(){
   const p=(e,n='')=>n+(KEEL==='et'?e:e+' / '+tr(e)),x=e=>KEEL==='et'||tr(e)===e?e:e+' / '+tr(e);
   const kuup=algus==='Kindel kuupäev'?$('kp').value.split('-').reverse().join('.'):x(algus);
-  const ee=eelarve?x(eelarve)+(eelarve!==EELARVED[2]&&t('summa')?': '+t('summa'):''):'';
-  const q=[['1. ','Praegune seis',t('q1')],['2. ','Töö ja kestus',t('q2')],['3. ','Mis on takistanud',t('q3')],['4. ','Eelarve',ee],['5. ','Lisainfo',t('q5')]].filter(y=>y[2]);
+  const q=[['1. ','Praegune seis',t('q1')],['2. ','Töö ja kestus',t('q2')],['3. ','Mis on takistanud',t('q3')],['4. ','Soovituslik eelarve',t('summa')],['5. ','Lisainfo',t('q5')]].filter(y=>y[2]);
   return [p('Päring RGK Karu Grupile'),...(KEEL==='et'?[]:['Täideti '+(KEEL==='ru'?'vene':'inglise')+' keeles']),'',
     p('Keda')+': '+AMETID.filter(a=>a in arv).map(a=>x(nimetus(a))+' '+arv[a]).join(', '),p('Kuhu')+': '+t('koht'),p('Algus')+': '+kuup,
     ...(q.length?['',...q.map(y=>p(y[1],y[0])+': '+y[2])]:[]),'',
-    p('Nimi')+': '+t('nimi'),...(t('firma')?[p('Ettevõte')+': '+t('firma')]:[]),...(t('tel')?[p('Telefon')+': '+t('tel')]:[]),...(t('epost')?[p('E-post')+': '+t('epost')]:[])].join('\n');
+    p('Ettevõte')+': '+t('firma'),...(t('regkood')?[p('Registrikood')+': '+t('regkood')]:[]),p('Nimi')+': '+t('nimi'),...(t('tel')?[p('Telefon')+': '+t('tel')]:[]),...(t('epost')?[p('E-post')+': '+t('epost')]:[])].join('\n');
 }
 function naita(saadetud){
   const s=koosta();$('tekst').textContent=s;
@@ -210,7 +207,7 @@ function naita(saadetud){
   $('wa').href=`https://wa.me/${TEL}?text=${encodeURIComponent(s)}`;
   const teema='Päring: '+AMETID.filter(a=>a in arv).map(nimetus).join(', ')+', '+t('koht');
   $('kiri').href=`mailto:${EPOST}?subject=${encodeURIComponent(teema)}&body=${encodeURIComponent(s.replace(/\n/g,'\r\n'))}`;
-  $('saatmine').hidden=saadetud;$('muuda').hidden=saadetud;
+  $('saatmine').hidden=saadetud;$('uuesti').hidden=!SERVER;$('muuda').hidden=saadetud;
   $('vorm').hidden=true;$('valmis').hidden=false;$('valmis').focus({preventScroll:true});$('valmis').scrollIntoView();
 }
 if(SERVER)$('edasi').textContent=tr('Saada päring');
@@ -220,7 +217,7 @@ $('vorm').addEventListener('submit',async e=>{
   const n=$('edasi');n.disabled=true;n.textContent=tr('Saadan…');let ok=false;
   const tekst=koosta();if(tekst!==saadetis.tekst)saadetis={tekst,kord:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('')};
   try{const r=await fetch(SERVER,{method:'POST',credentials:'omit',signal:AbortSignal.timeout(30000),
-    body:JSON.stringify({a:'paring',kord:saadetis.kord,nimi:t('nimi'),tel:t('tel'),epost:t('epost'),kokkuvote:AMETID.filter(a=>a in arv).map(a=>nimetus(a)+' '+arv[a]).join(', ')+'; '+t('koht')+'; '+algus,tekst,lisa:$('veebisait').value,kestus:Date.now()-algusAeg})});
+    body:JSON.stringify({a:'paring',kord:saadetis.kord,nimi:t('nimi'),tel:t('tel'),epost:t('epost'),firma:t('firma'),regkood:t('regkood'),kokkuvote:t('firma')+': '+AMETID.filter(a=>a in arv).map(a=>nimetus(a)+' '+arv[a]).join(', ')+'; '+t('koht')+'; '+algus,tekst,lisa:$('veebisait').value,kestus:Date.now()-algusAeg})});
     ok=(await r.json()).ok===true}catch{}
   n.disabled=false;n.textContent=tr('Saada päring');
   naita(ok);if(ok)try{localStorage.removeItem(VOTI)}catch{}
@@ -228,8 +225,9 @@ $('vorm').addEventListener('submit',async e=>{
 $('kopeeri').onclick=async()=>{let s='Tekst on kopeeritud.';
   try{await navigator.clipboard.writeText($('tekst').textContent)}catch{getSelection().selectAllChildren($('tekst'));s='Tekst on märgitud, kopeerige see käsitsi.'}
   $('k-teade').textContent=tr(s)+' '+tr('Saatke see aadressile rgkkarugrupp@gmail.com või numbrile +372 5474 0446.')};
+$('uuesti').onclick=()=>{$('valmis').hidden=true;$('vorm').hidden=false;$('vorm').requestSubmit()};
 $('muuda').onclick=()=>{$('valmis').hidden=true;$('vorm').hidden=false;scrollTo(0,0)};
-$('uus').onclick=()=>{arv={};algus=eelarve='';VALJAD.forEach(i=>$(i).value='');try{localStorage.removeItem(VOTI)}catch{}joonista();$('valmis').hidden=true;$('vorm').hidden=false;scrollTo(0,0)};
+$('uus').onclick=()=>{arv={};algus='';VALJAD.forEach(i=>$(i).value='');try{localStorage.removeItem(VOTI)}catch{}joonista();$('valmis').hidden=true;$('vorm').hidden=false;scrollTo(0,0)};
 }
 </script>
 </body>
