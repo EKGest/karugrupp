@@ -57,6 +57,7 @@ textarea{min-height:100px;resize:vertical;display:block}
 .vaike{color:var(--muted);font-size:15px;margin:14px 0 0}
 #valmis:focus{outline:none}
 footer{padding-block:24px 40px;color:var(--muted);font-size:15px}
+.kontakt{display:flex;flex-wrap:wrap;gap:0 20px}.kontakt a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:15px}
 <button class="btn" type="button" id="uus" data-t="uus"></button>
 </section>
 </main>
-<footer class="in" id="jalus"></footer>
+<footer class="in"><div id="jalus"></div><div class="kontakt"><a href="tel:+37254740446">+372 5474 0446</a><a href="mailto:rgkkarugrupp@gmail.com">rgkkarugrupp@gmail.com</a><a href="index.html" translate="no">karugrupp.ee</a></div></footer>
 <script>
 // API on Google'i skripti aadress (lõpeb /exec). Võtmeid ega andmeid siia ei panda, see fail on avalik.
 const API = 'https://script.google.com/macros/s/AKfycbwJcstjLtdrXFu0VRrggF32_-ftYKVY0sLBWXsfrDHQJF2lyZYGYp8ADDJFHyPtZRkcOQ/exec';
@@ -217,7 +218,7 @@ function joonista(){
   document.querySelectorAll('.err').forEach(e=>e.textContent='');
   for(const k of ['et','ru','en'])$('k-'+k).setAttribute('aria-pressed',k===keel);
   for(const r in V)$(r).innerHTML=V[r][1].map(x=>`<label><input type="${V[r][0]}" name="${r}" id="${r}-${x[0]}" value="${x[0]}"${on(r,x[0])?' checked':''}><span>${x[nr()]}</span></label>`).join('');
-  $('firma').textContent=FIRMA;$('jalus').textContent=[FIRMA_ANDMED,'WhatsApp '+TEL_KIRJAS].filter(Boolean).join(', ');
+  $('firma').textContent=FIRMA;$('jalus').textContent=[FIRMA_ANDMED].filter(Boolean).join(', ');
   $('k-teade').textContent='';
   joonistaAastad();kastid();if(samm==='valmis')taidaValmis();
 }
