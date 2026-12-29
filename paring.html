@@ -222,7 +222,7 @@ $('vorm').addEventListener('submit',async e=>{
   const n=$('edasi');n.disabled=true;n.textContent=tr('Saadan…');let ok=false;
   const tekst=koosta();if(tekst!==saadetis.tekst)saadetis={tekst,kord:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('')};
   try{const r=await fetch(SERVER,{method:'POST',credentials:'omit',signal:AbortSignal.timeout(30000),
-    body:JSON.stringify({a:'paring',kord:saadetis.kord,nimi:t('nimi'),tel:t('tel'),epost:t('epost'),firma:t('firma'),regkood:t('regkood'),kokkuvote:t('firma')+': '+AMETID.filter(a=>a in arv).map(a=>nimetus(a)+' '+arv[a]).join(', ')+'; '+t('koht')+'; '+algus,tekst,lisa:$('veebisait').value,kestus:Date.now()-algusAeg})});
+    body:JSON.stringify({a:'paring',kord:saadetis.kord,nimi:t('nimi'),tel:t('tel'),epost:t('epost'),firma:t('firma'),regkood:t('regkood'),kokkuvote:t('firma')+': '+AMETID.filter(a=>a in arv).map(a=>nimetus(a)+' '+arv[a]).join(', ')+'; '+t('koht')+'; '+(algus==='Kindel kuupäev'&&$('kp').value?$('kp').value.split('-').reverse().join('.'):algus),tekst,lisa:$('veebisait').value,kestus:Date.now()-algusAeg})});
     ok=(await r.json()).ok===true}catch{}
   n.disabled=false;n.textContent=tr('Saada päring');
   naita(ok);if(ok)try{localStorage.removeItem(VOTI)}catch{}
