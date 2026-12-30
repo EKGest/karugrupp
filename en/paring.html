@@ -225,7 +225,7 @@ $('vorm').addEventListener('submit',async e=>{
     body:JSON.stringify({a:'paring',kord:saadetis.kord,nimi:t('nimi'),tel:t('tel'),epost:t('epost'),firma:t('firma'),regkood:t('regkood'),kokkuvote:t('firma')+': '+AMETID.filter(a=>a in arv).map(a=>nimetus(a)+' '+arv[a]).join(', ')+'; '+t('koht')+'; '+(algus==='Kindel kuupäev'&&$('kp').value?$('kp').value.split('-').reverse().join('.'):algus),tekst,lisa:$('veebisait').value,kestus:Date.now()-algusAeg})});
     ok=(await r.json()).ok===true}catch{}
   n.disabled=false;n.textContent=tr('Saada päring');
-  naita(ok);if(ok)try{localStorage.removeItem(VOTI)}catch{}
+  if(ok&&window.loe)loe('paring');naita(ok);if(ok)try{localStorage.removeItem(VOTI)}catch{}
 });
 $('kopeeri').onclick=async()=>{let s='Tekst on kopeeritud.';
   try{await navigator.clipboard.writeText($('tekst').textContent)}catch{getSelection().selectAllChildren($('tekst'));s='Tekst on märgitud, kopeerige see käsitsi.'}
@@ -235,5 +235,6 @@ $('muuda').onclick=()=>{$('valmis').hidden=true;$('vorm').hidden=false;scrollTo(
 $('uus').onclick=()=>{arv={};algus='';VALJAD.forEach(i=>$(i).value='');try{localStorage.removeItem(VOTI)}catch{}joonista();$('valmis').hidden=true;$('vorm').hidden=false;scrollTo(0,0)};
 }
 </script>
+<script src="../loendus.js" defer></script>
 </body>
 </html>
