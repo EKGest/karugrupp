@@ -1,4 +1,4 @@
-// Loeb kokku, mitu korda vajutati telefoni- ja WhatsAppi-linki ning mitu päringut saadeti.
+// Loeb kokku, mitu korda lehte avati, mitu korda vajutati telefoni- ja WhatsAppi-linki ning mitu päringut saadeti.
 // Küpsiseid ei kasuta, seadmesse midagi ei salvesta, külastajat ei tuvasta.
 // Aadress on RGK tabeli „RGK lehe loendus“ skript. Tühja aadressiga ei saadeta midagi.
 (function () {
@@ -12,6 +12,11 @@
       }).catch(function () {});
     } catch (e) {}
   };
+  // Külastus: tuldi lehele mujalt. Edasi: liiguti ühelt meie lehelt teisele. Värskendust ja roboteid ei loeta.
+  // Eelmist aadressi ei saadeta, seda vaadatakse ainult siinsamas.
+  var liikumine = (performance.getEntriesByType('navigation')[0] || {}).type;
+  if (location.hostname === 'karugrupp.ee' && !navigator.webdriver && liikumine !== 'reload' && liikumine !== 'back_forward')
+    loe(document.referrer.indexOf(location.origin + '/') === 0 ? 'edasi' : 'kylastus');
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
