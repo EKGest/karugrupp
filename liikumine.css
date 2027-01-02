@@ -1,0 +1,15 @@
+:root{--l-riba:#4f93b8}
+.l-riba{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;transform:scaleX(0);transform-origin:0 50%;background:var(--l-riba);pointer-events:none}
+.liigub .l-sona{display:inline-block;animation:l-sona .6s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes l-sona{from{opacity:0;transform:translateY(.5em)}}
+.l-tous{opacity:0;transform:translateY(22px)}
+.l-tous.l-kohal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+/* Valik „Millal tööline kohale jõuab?“ */
+.valik{margin-top:30px;border-top:2px solid var(--ink);padding-top:26px;display:grid;gap:22px}
+.valik label{display:block;font-weight:600;margin-bottom:8px}
+.valik select,.valik input{width:100%;min-height:52px;padding:12px 14px;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:6px}
+.valik :is(select,input):focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.valik .aeg-vastus{font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.valik .juht{margin-top:10px}
+.valik .nupud{margin-top:22px;color:var(--steel)}
+@media (min-width:760px){.valik{grid-template-columns:1fr 180px;column-gap:32px}.valik .vastus{grid-column:1/-1}}
