@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../ikoon.svg">
 <link rel="stylesheet" href="../stil.css?v=22863cee">
+<link rel="stylesheet" href="../liikumine.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EmploymentAgency", "@id": "https://karugrupp.ee/#firma", "name": "RGK Karu Grupp OÜ", "alternateName": "RGK Karu Grupp", "url": "https://karugrupp.ee/ru/", "image": "https://karugrupp.ee/jaga-ru.png", "logo": "https://karugrupp.ee/ikoon.svg", "telephone": "+372 5474 0446", "email": "rgkkarugrupp@gmail.com", "identifier": "17359254", "vatID": "EE103058632", "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "16:00"}, "description": "Аренда рабочей силы, подбор персонала и субподряд для строек и производств по всей Эстонии.", "address": {"@type": "PostalAddress", "streetAddress": "Pune tee 4/1-4, Pirita", "postalCode": "12015", "addressLocality": "Tallinn", "addressCountry": "EE"}, "areaServed": {"@type": "Country", "name": "Эстония"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Услуги", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Аренда рабочей силы"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Подбор персонала"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Субподряд"}}]}}, {"@type": "WebSite", "name": "RGK Karu Grupp", "inLanguage": "ru", "url": "https://karugrupp.ee/ru/", "publisher": {"@id": "https://karugrupp.ee/#firma"}}]}</script>
 </head>
 <body>
@@ -89,6 +90,17 @@
 <li><h3>Работа начинается</h3><p>Документы готовы до первого рабочего дня. И потом мы на связи по телефону, если что-то изменится.</p></li>
 </ol>
 </div></section>
+<section id="millal" data-vastus="Обычно {a}–{b} дней" data-vastus1="Обычно {a}–{b} день" hidden><div class="in">
+<h2>Когда рабочий будет на месте?</h2>
+<p class="juht">Выберите профессию и число рабочих, и вы увидите примерный срок.</p>
+<div class="valik">
+<div><label for="v-amet">Профессия</label><select id="v-amet"><option value="Betoneerija">Бетонщик</option><option value="Armeerija">Арматурщик</option><option value="Müürsepp">Каменщик</option><option value="Puusepp">Плотник</option><option value="Keevitaja">Сварщик</option><option value="Lukksepp">Слесарь</option><option value="Elektrik">Электрик</option><option value="Santehnik">Сантехник</option><option value="Üldehitaja">Строитель-универсал</option><option value="Maaler">Маляр</option><option value="Fassaaditööline">Фасадчик</option><option value="Viimistleja">Отделочник</option><option value="Lammutaja">Демонтажник</option><option value="Abitööline">Разнорабочий</option><option value="Tootmistööline">Рабочий на производство</option></select></div>
+<div><label for="v-arv">Сколько рабочих</label><input id="v-arv" type="number" min="1" max="99" value="1" inputmode="numeric"></div>
+<div class="vastus"><div role="status"><p class="aeg-vastus" id="v-aeg"></p><p class="juht" id="v-kiirem" hidden>Разнорабочий иногда приезжает уже через 1–3 дня.</p></div>
+<p class="juht">В загруженный период может понадобиться больше времени. Точный срок назовём в предложении.</p>
+<div class="nupud"><a class="btn" id="v-nupp" href="paring.html">Запросить предложение на этих рабочих</a></div></div>
+</div>
+</div></section>
 <section id="hind"><div class="in">
 <h2>От чего зависит цена</h2>
 <p class="juht">Каждое предложение рассчитываем под вашу работу. Чем точнее запрос, тем точнее первая цена.</p>
@@ -134,5 +146,7 @@
 </div></footer>
 <nav class="heliriba" aria-label="Быстрая связь"><a class="heli" href="tel:+37254740446">Позвонить +372 5474 0446</a></nav>
 <script src="../loendus.js?v=2" defer></script>
+<script src="../valik.js"></script>
+<script src="../liikumine.js" data-plokid="main section h2,.lubadus dl>div,.teenus,.ametid>li,.sammud>li,.tabel,.loend,.kkk,.kaks>div,.omanik>div,.valik,.lahi,main section .juht"></script>
 </body>
 </html>

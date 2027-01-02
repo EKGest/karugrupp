@@ -174,7 +174,7 @@ try{const d=JSON.parse(localStorage.getItem(VOTI));if(d){
   if(ALGUSED.includes(d.algus))algus=d.algus;
   for(const i of VALJAD)if(typeof d.v?.[i]==='string')$(i).value=d.v[i]}}catch{}
 // Avalehe link paring.html#keevitaja märgib ameti ette ära.
-{const l=a=>a.toLowerCase().replace(/[üöäõ ]/g,c=>({ü:'u',ö:'o',ä:'a',õ:'o',' ':'-'}[c]));const a=AMETID.find(a=>'#'+l(a)===location.hash);if(a&&!(a in arv))arv[a]=1}
+{const l=a=>a.toLowerCase().replace(/[üöäõ ]/g,c=>({ü:'u',ö:'o',ä:'a',õ:'o',' ':'-'}[c]));const [,h,n]=location.hash.match(/^#(.*?)(?:-(\d{1,2}))?$/)||[];const a=AMETID.find(a=>l(a)===h);if(a&&(n>0||!(a in arv)))arv[a]=n>0?+n:1}
 joonista();
 $('vorm').addEventListener('change',e=>{
   if(e.target.name==='amet'){if(e.target.checked)arv[e.target.value]=1;else delete arv[e.target.value];$('e-amet').textContent='';joonista()}
