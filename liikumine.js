@@ -1,5 +1,22 @@
 // Liikumine: pealkiri sõna kaupa, plokid tõusevad kerides kohale, üleval edenemisriba, numbrid loevad üles.
 // Sisu on HTML-is alati olemas. Kui see fail ei käivitu või külastaja on liikumise välja lülitanud, on leht tavaline.
+// Telefoni menüü: sama menüü, mis arvutis. Avaneb ülevalt nupust ja alumiselt ribalt, nii et seda ei pea üles kerima.
+(function () {
+  var nav = document.querySelector('.riba nav:not(.keeled)'), riba = document.querySelector('.pais .riba'), all = document.querySelector('.heliriba');
+  if (!nav || !riba || !window.HTMLDialogElement) return;
+  var s = { et: ['Menüü', 'Sulge', 'Küsi pakkumist'], ru: ['Меню', 'Закрыть', 'Запросить предложение'], en: ['Menu', 'Close', 'Get a quote'] }[document.documentElement.lang] || ['Menu', 'Close', 'Get a quote'];
+  var d = document.createElement('dialog'); d.className = 'm-leht'; d.setAttribute('aria-label', s[0]);
+  var kinni = document.createElement('button'); kinni.type = 'button'; kinni.className = 'm-sulge'; kinni.textContent = s[1];
+  var n = document.createElement('nav'); n.setAttribute('aria-label', s[0]);
+  [].slice.call(nav.querySelectorAll('a')).forEach(function (a) { n.appendChild(a.cloneNode(true)); });
+  var p = document.createElement('a'); p.href = 'paring.html'; p.className = 'btn pea'; p.textContent = s[2];
+  d.appendChild(kinni); d.appendChild(n); d.appendChild(p); document.body.appendChild(d);
+  function nupp(k) { var b = document.createElement('button'); b.type = 'button'; b.className = k; b.textContent = s[0]; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = function () { d.showModal(); }; return b; }
+  var yla = nupp('m-nupp'); yla.textContent = ''; yla.setAttribute('aria-label', s[0]); riba.appendChild(yla); if (all) { all.classList.add('m-kaks'); all.appendChild(nupp('m-all')); }
+  kinni.onclick = function () { d.close(); };
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('a')) d.close(); });
+  matchMedia('(min-width:760px)').addEventListener('change', function () { if (d.open) d.close(); });
+})();
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var juur = document.documentElement, karu = juur.classList, s = document.currentScript;
@@ -17,7 +34,7 @@
         if (!o) return;
         if (!/\S/.test(o)) return f.appendChild(document.createTextNode(o));
         var w = document.createElement('span');
-        w.className = 'l-sona'; w.style.animationDelay = 80 + jrk++ * 80 + 'ms'; w.textContent = o;
+        w.className = 'l-sona'; w.style.animationDelay = Math.min(jrk++ * 30, 240) + 'ms'; w.textContent = o;
         f.appendChild(w);
       });
       n.parentNode.replaceChild(f, n);
